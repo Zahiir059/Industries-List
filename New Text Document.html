@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>70 Industries in Islamabad – Electrical Engineers</title>
+<link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@400;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0e1a;
+    --panel: #111827;
+    --border: #1e2d45;
+    --accent: #00d4ff;
+    --accent2: #f59e0b;
+    --text: #e2e8f0;
+    --muted: #64748b;
+    --row-even: #0f1a2e;
+    --row-hover: #162035;
+    --green: #22c55e;
+    --red: #f87171;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    min-height: 100vh;
+  }
+  header {
+    background: linear-gradient(135deg, #0d1b2e 0%, #0a0e1a 100%);
+    border-bottom: 2px solid var(--accent);
+    padding: 28px 32px 20px;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 220px; height: 220px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0,212,255,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .header-tag {
+    font-family: 'Oxanium', sans-serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  header h1 {
+    font-family: 'Oxanium', sans-serif;
+    font-size: 28px;
+    font-weight: 800;
+    color: #fff;
+    letter-spacing: 1px;
+    line-height: 1.2;
+  }
+  header h1 span { color: var(--accent); }
+  .subtitle {
+    margin-top: 8px;
+    color: var(--muted);
+    font-size: 12px;
+    letter-spacing: 1px;
+  }
+  .stats-bar {
+    display: flex;
+    gap: 24px;
+    margin-top: 18px;
+    flex-wrap: wrap;
+  }
+  .stat {
+    background: rgba(0,212,255,0.07);
+    border: 1px solid rgba(0,212,255,0.2);
+    border-radius: 6px;
+    padding: 8px 16px;
+    text-align: center;
+  }
+  .stat-num {
+    font-family: 'Oxanium', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .stat-label { font-size: 10px; color: var(--muted); letter-spacing: 1px; text-transform: uppercase; }
+
+  .controls {
+    padding: 16px 32px;
+    background: var(--panel);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .search-box {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 8px 14px;
+    border-radius: 6px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    width: 260px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .search-box:focus { border-color: var(--accent); }
+  .search-box::placeholder { color: var(--muted); }
+  .filter-btn {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 7px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    transition: all 0.2s;
+    letter-spacing: 0.5px;
+  }
+  .filter-btn:hover, .filter-btn.active {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: rgba(0,212,255,0.06);
+  }
+  .result-count {
+    margin-left: auto;
+    color: var(--muted);
+    font-size: 11px;
+  }
+  .result-count span { color: var(--accent); }
+
+  .table-wrap {
+    overflow-x: auto;
+    padding: 0 32px 40px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    min-width: 900px;
+  }
+  thead th {
+    background: #0d1b2e;
+    color: var(--accent);
+    font-family: 'Oxanium', sans-serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 12px 14px;
+    text-align: left;
+    border-bottom: 2px solid var(--accent);
+    position: sticky;
+    top: 0;
+    white-space: nowrap;
+  }
+  thead th:first-child { border-radius: 0; width: 44px; }
+  tbody tr {
+    border-bottom: 1px solid var(--border);
+    transition: background 0.15s;
+    cursor: default;
+  }
+  tbody tr:nth-child(even) { background: var(--row-even); }
+  tbody tr:hover { background: var(--row-hover); }
+  tbody td {
+    padding: 11px 14px;
+    vertical-align: middle;
+    line-height: 1.5;
+  }
+  .num {
+    color: var(--muted);
+    font-size: 11px;
+    text-align: center;
+    font-family: 'Oxanium', sans-serif;
+    font-weight: 700;
+  }
+  .org-name {
+    font-family: 'Oxanium', sans-serif;
+    font-weight: 600;
+    font-size: 13px;
+    color: #fff;
+  }
+  .sector-badge {
+    display: inline-block;
+    font-size: 9px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 2px 7px;
+    border-radius: 3px;
+    margin-top: 3px;
+    font-weight: 600;
+  }
+  .gov { background: rgba(34,197,94,0.12); color: #22c55e; border: 1px solid rgba(34,197,94,0.3); }
+  .pvt { background: rgba(245,158,11,0.12); color: #f59e0b; border: 1px solid rgba(245,158,11,0.3); }
+  .mnc { background: rgba(0,212,255,0.12); color: #00d4ff; border: 1px solid rgba(0,212,255,0.3); }
+  .def { background: rgba(168,85,247,0.12); color: #a855f7; border: 1px solid rgba(168,85,247,0.3); }
+  .edu { background: rgba(251,113,133,0.12); color: #fb7185; border: 1px solid rgba(251,113,133,0.3); }
+  .loc { color: var(--muted); font-size: 12px; }
+  .loc strong { color: var(--text); }
+  .mto-cell { text-align: center; }
+  .mto-badge {
+    display: inline-block;
+    background: rgba(0,212,255,0.1);
+    color: var(--accent);
+    border: 1px solid rgba(0,212,255,0.25);
+    border-radius: 4px;
+    padding: 3px 10px;
+    font-family: 'Oxanium', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    min-width: 40px;
+    text-align: center;
+  }
+  .na { color: var(--muted); font-size: 11px; }
+  .web-link {
+    color: var(--accent);
+    text-decoration: none;
+    font-size: 11px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    transition: color 0.2s;
+    word-break: break-all;
+  }
+  .web-link:hover { color: #7de8ff; text-decoration: underline; }
+  .web-link::before { content: '↗'; font-size: 10px; flex-shrink: 0; }
+  .hidden { display: none; }
+
+  footer {
+    text-align: center;
+    padding: 20px;
+    color: var(--muted);
+    font-size: 11px;
+    border-top: 1px solid var(--border);
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-tag">Pakistan · Islamabad Capital Territory</div>
+  <h1>70 Industries &amp; Organizations<br><span>for Electrical Engineers</span></h1>
+  <div class="subtitle">// Government · Defense · Telecom · Power · Tech · Consulting · MNCs</div>
+  <div class="stats-bar">
+    <div class="stat"><div class="stat-num">70</div><div class="stat-label">Organizations</div></div>
+    <div class="stat"><div class="stat-num">7</div><div class="stat-label">Sectors</div></div>
+    <div class="stat"><div class="stat-num">ICT</div><div class="stat-label">Region</div></div>
+    <div class="stat"><div class="stat-num">EE</div><div class="stat-label">Discipline</div></div>
+  </div>
+</header>
+
+<div class="controls">
+  <input class="search-box" type="text" id="searchInput" placeholder="Search organization or location…" oninput="filterTable()">
+  <button class="filter-btn active" onclick="filterSector('all',this)">All</button>
+  <button class="filter-btn" onclick="filterSector('gov',this)">Govt</button>
+  <button class="filter-btn" onclick="filterSector('pvt',this)">Private</button>
+  <button class="filter-btn" onclick="filterSector('mnc',this)">MNC</button>
+  <button class="filter-btn" onclick="filterSector('def',this)">Defense</button>
+  <button class="filter-btn" onclick="filterSector('edu',this)">Academia</button>
+  <div class="result-count">Showing <span id="visCount">70</span> / 70</div>
+</div>
+
+<div class="table-wrap">
+<table id="mainTable">
+<thead>
+  <tr>
+    <th>#</th>
+    <th>Organization</th>
+    <th>Location (Islamabad)</th>
+    <th>MTO Seats</th>
+    <th>Website</th>
+  </tr>
+</thead>
+<tbody>
+
+<!-- GOV / POWER / UTILITY -->
+<tr data-sector="gov">
+  <td class="num">1</td>
+  <td><div class="org-name">WAPDA (Water &amp; Power Development Authority)</div><span class="sector-badge gov">Govt</span></td>
+  <td class="loc"><strong>WAPDA House, Attaturk Ave, G-5</strong><br>Blue Area, Islamabad</td>
+  <td class="mto-cell"><div class="mto-badge">30+</div></td>
+  <td><a class="web-link" href="https://www.wapda.gov.pk" target="_blank">wapda.gov.pk</a></td>
+</tr>
+
+<tr data-sector="gov">
+  <td class="num">2</td>
+  <td><div class="org-name">IESCO (Islamabad Electric Supply Co.)</div><span class="sector-badge gov">Govt</span></td>
+  <td class="loc"><strong>IESCO HQ, H-8/2</strong><br>Islamabad</td>
+  <td class="mto-cell"><div class="mto-badge">50+</div></td>
+  <td><a class="web-link" href="https://www.iesco.com.pk" target="_blank">iesco.com.pk</a></td>
+</tr>
+
+<tr data-sector="gov">
+  <td class="num">3</td>
+  <td><div class="org-name">NTDC (National Transmission &amp; Despatch Co.)</div><span class="sector-badge gov">Govt</span></td>
+  <td class="loc"><strong>NTDC HQ, WAPDA House</strong><br>G-5, Islamabad</td>
+  <td class="mto-cell"><div class="mto-badge">40+</div></td>
+  <td><a class="web-link" href="https://www.ntdc.com.pk" target="_blank">ntdc.com.pk</a></td>
+</tr>
+
+<tr data-sector="gov">
+  <td class="num">4</td>
+  <td><div class="org-name">NEPRA (National Electric Power Regulatory Authority)</div><span class="sector-badge gov">Govt</span></td>
+  <td class="loc"><strong>NEPRA Tower, Attaturk Ave</strong><br>G-5/1, Islamabad</td>
+  <td class="mto-cell"><div class="mto-badge">10</div></td>
+  <td><a class="web-link" href="https://www.nepra.org.pk" target="_blank">nepra.org.pk</a></td>
+</tr>
+
+<tr data-sector="gov">
+  <td class="num">5</td>
+  <td><div class="org-name">PPIB (Private Power &amp; Infrastructure Board)</div><span class="sector-badge gov">Govt</span></td>
+  <td class="loc"><strong>House 6, Street 2, F-6/3</strong><br>Islamabad</td>
+  <td class="mto-cell"><div class="mto-badge">8</div></td>
+  <td><a class="web-link" href="https://www.ppib.gov.pk" target="_blank">ppib.gov.pk</a></td>
+</tr>
+
+<tr data-sector="gov">
+  <td class="num">6</td>
+  <td><div class="org-name">AEDB (Alternative Energy Dev. Board)</div><span class="sector-badge gov">Govt</span></td>
+  <td class="loc"><strong>Block-A, Pak Secretariat</strong><br>Islamabad</td>
+  <td class="mto-cell"><div class="mto-badge">10</div></td>
+  <td><a class="web-link" href="https://www.aedb.org" target="_blank">aedb.org</a></td>
+</tr>
+
+<tr data-sector="gov">
+  <td class="num">7</td>
+  <td><div class="org-name">PITAC (Pakistan Industrial Tech. Assistance Centre)</div><span class="sector-badge gov">Govt</span></td>
+  <td class="loc"><strong>I-9 Industrial Area</strong><br>Islamabad</td>
+  <td class="mto-cell"><div class="mto-badge">15</div></td>
+  <td><a class="web-link" href="https://www.pitac.gov.pk" target="_blank">pitac.gov.pk</a></td>
+</tr>
+
+<tr data-sector="gov">
+  <td class="num">8</td>
+  <td><div class="org-name">PTA (Pakistan Telecommunication Authority)</div><span class="sector-badge gov">Govt</span></td>
+  <td class="loc"><strong>Sector F-5/1</strong><br>Islamabad</td>
+  <td class="mto-cell"><div class="mto-badge">12</div></td>
+  <td><a class="web-link" href="https://www.pta.gov.pk" target="_blank">pta.gov.pk</a></td>
+</tr>
+
+<tr data-sector="gov">
+  <td class="num">9</td>
+  <td><div class="org-name">NTC (National Telecom Corporation)</div><span class="sector-badge gov">Govt</span></td>
+  <td class="loc"><strong>NTC HQ, F-5/1</strong><br>Islamabad</td>
+  <td class="mto-cell"><div class="mto-badge">20</div></td>
+  <td><a class="web-link" href="https://www.ntc.net.pk" target="_blank">ntc.net.pk</a></td>
+</tr>
+
+<tr data-sector="gov">
+  <td class="num">10</td>
+  <td><div class="org-name">PTCL (Pakistan Telecom Company Ltd.)</div><span class="sector-badge gov">Govt</span></td>
+  <td class="loc"><strong>PTCL HQ, Block-E, G-8/4</strong><br>Islamabad</td>
+  <td class="mto-cell"><div class="mto-badge">50+</div></td>
+  <td><a class="web-link" href="https://www.ptcl.com.pk" target="_blank">ptcl.com.pk</a></td>
+</tr>
+
+<!-- DEFENSE / STRATEGIC -->
+<tr data-sector="def">
+  <td class="num">11</td>
+  <td><div class="org-name">NESCOM (National Engineering &amp; Scientific Commission)</div><span class="sector-badge def">Defense</span></td>
+  <td class="loc"><strong>NESCOM Complex, H-11</strong><br>Islamabad</td>
+  <td class="mto-cell"><div class="mto-badge">30+</div></td>
+  <td><a class="web-link" href="https://www.nescom.gov.pk" target="_blank">nescom.gov.pk</a></td>
+</tr>
+
+<tr data-sector="def">
+  <td class="num">12</td>
+  <td><div class="org-name">SUPARCO (Space &amp; Upper Atmosphere Research)</div><span class="sector-badge def">Defense</span></td>
+  <td class="loc"><strong>SUPARCO HQ, University Road</strong><br>Islamabad</td>
+  <td class="mto-cell"><div class="mto-badge">20</div></td>
+  <td><a class="web-link" href="https://www.suparco.gov.pk" target="_blank">suparco.gov.pk</a></td>
+</tr>
+
+<tr data-sector="def">
+  <td class="num">13</td>
+  <td><div class="org-name">PAEC (Pakistan Atomic Energy Commission)</div><span class="sector-badge def">Defense</span></td>
+  <td class="loc"><strong>PAEC HQ, Sector G-10/4</strong><br>Islamabad</td>
+  <td class="mto-cell"><div class="mto-badge">40+</div></td>
+  <td><a class="web-link" href="https://www.paec.gov.pk" target="_blank">paec.gov.pk</a></td>
+</tr>
+
+<tr data-sector="def">
+  <td class="num">14</td>
+  <td><div class="org-name">DESTO (Defence Science &amp; Tech. Organization)</div><span class="sector-badge def">Defense</span></td>
+  <td class="loc"><strong>Chaklala, Rawalpindi/Islamabad</strong></td>
+  <td class="mto-cell"><div class="mto-badge">15</div></td>
+  <td><a class="web-link" href="https://www.jointstaff.gov.pk" target="_blank">jointstaff.gov.pk</a></td>
+</tr>
+
+<tr data-sector="def">
+  <td class="num">15</td>
+  <td><div class="org-name">POF (Pakistan Ordnance Factories)</div><span class="sector-badge def">Defense</span></td>
+  <td class="loc"><strong>POF Wah Cantt</strong><br>(near Islamabad)</td>
+  <td class="mto-cell"><div class="mto-badge">25+</div></td>
+  <td><a class="web-link" href="https://www.pof.gov.pk" target="_blank">pof.gov.pk</a></td>
+</tr>
+
+<tr data-sector="def">
+  <td class="num">16</td>
+  <td><div class="org-name">CAA (Civil Aviation Authority)</div><span class="sector-badge def">Defense</span></td>
+  <td class="loc"><strong>Jinnah Ave, G-9/2</strong><br>Islamabad</td>
+  <td class="mto-cell"><div class="mto-badge">15</div></td>
+  <td><a class="web-link" href="https://www.caapakistan.com.pk" target="_blank">caapakistan.com.pk</a></td>
+</tr>
+
+<!-- TELECOM / IT -->
+<tr data-sector="mnc">
+  <td class="num">17</td>
+  <td><div class="org-name">Jazz (Mobilink) Pakistan</div><span class="sector-badge mnc">MNC</span></td>
+  <td class="loc"><strong>Jazz HQ, I-8 Markaz</strong><br>Islamabad</td>
+  <td class="mto-cell"><div class="mto-badge">30+</div></td>
+  <td><a class="web-link" href="https://www.jazz.com.pk" target="_blank">jazz.com.pk</a></td>
+</tr>
+
+<tr data-sector="mnc">
+  <td class="num">18</td>
+  <td><div class="org-name">Telenor Pakistan</div><span class="sector-badge mnc">MNC</span></td>
+  <td class="loc"><strong>Telenor HQ, Sector I-9</strong><br>Islamabad</td>
+  <td class="mto-cell"><div class="mto-badge">25+</div></td>
+  <td><a class="web-link" href="https://www.telenor.com.pk" target="_blank">telenor.com.pk</a></td>
+</tr>
+
+<tr data-sector="mnc">
+  <td class="num">19</td>
+  <td><div class="org-name">Zong (China Mobile Pakistan)</div><span class="sector-badge mnc">MNC</span></td>
+  <td class="loc"><strong>Zong HQ, F-7/2</strong><br>Islamabad</td>
+  <td class="mto-cell"><div class="mto-badge">20</div></td>
+  <td><a class="web-link" href="https://www.zong.com.pk" target="_blank">zong.com.pk</a></td>
+</tr>
+
+<tr data-sector="mnc">
+  <td class="num">20</td>
+  <td><div class="org-name">Ufone (Pakistan Telecom Mobile Ltd.)</div><span class="sector-badge mnc">MNC</span></td>
+  <td class="loc"><strong>G-8/4 Sector</strong><br>Islamabad</td>
+  <td class="mto-cell"><div class="mto-badge">20</div></td>
+  <td><a class="web-link" href="https://www.ufone.com" target="_blank">ufone.com</a></td>
+</tr>
+
+<tr data-sector="mnc">
+  <td class="num">21</td>
+  <td><div class="org-name">Huawei Technologies Pakistan</div><span class="sector-badge mnc">MNC</span></td>
+  <td class="loc"><strong>Blue Area, Jinnah Ave</strong><br>Islamabad</td>
+  <td class="mto-cell"><div class="mto-badge">20+</div></td>
+  <td><a class="web-link" href="https://www.huawei.com/en" target="_blank">huawei.com</a></td>
+</tr>
+
+<tr data-sector="mnc">
+  <td class="num">22</td>
+  <td><div class="org-name">Nokia Pakistan</div><span class="sector-badge mnc">MNC</span></td>
+  <td class="loc"><strong>F-7 Markaz</strong><br>Islamabad</td>
+  <td class="mto-cell"><div class="mto-badge">10</div></td>
+  <td><a class="web-link" href="https://www.nokia.com" target="_blank">nokia.com</a></td>
+</tr>
+
+<tr data-sector="mnc">
+  <td class="num">23</td>
+  <td><div class="org-name">Ericsson Pakistan</div><span class="sector-badge mnc">MNC</span></td>
+  <td class="loc"><strong>F-6/2 Sector</strong><br>Islamabad</td>
+  <td class="mto-cell"><div class="mto-badge">10</div></td>
+  <td><a class="web-link" href="https://www.ericsson.com" target="_blank">ericsson.com</a></td>
+</tr>
+
+<!-- POWER / ENERGY -->
+<tr data-sector="pvt">
+  <td class="num">24</td>
+  <td><div class="org-name">GENCO-I (Jamshoro Power Company)</div><span class="sector-badge gov">Govt</span></td>
+  <td class="loc"><strong>WAPDA House Area</strong><br>Islamabad Office</td>
+  <td class="mto-cell"><div class="mto-badge">15</div></td>
+  <td><a class="web-link" href="https://www.genco1.com.pk" target="_blank">genco1.com.pk</a></td>
+</tr>
+
+<tr data-sector="gov">
+  <td class="num">25</td>
+  <td><div class="org-name">PNRA (Pakistan Nuclear Regulatory Authority)</div><span class="sector-badge gov">Govt</span></td>
+  <td class="loc"><strong>Islamabad Office, Park Road</strong><br>Chak Shahzad</td>
+  <td class="mto-cell"><div class="mto-badge">10</div></td>
+  <td><a class="web-link" href="https://www.pnra.org" target="_blank">pnra.org</a></td>
+</tr>
+
+<tr data-sector="pvt">
+  <td class="num">26</td>
+  <td><div class="org-name">Orient Energy Systems</div><span class="sector-badge pvt">Private</span></td>
+  <td class="loc"><strong>Blue Area / I-8 Industrial</strong><br>Islamabad</td>
+  <td class="mto-cell"><div class="mto-badge">8</div></td>
+  <td><a class="web-link" href="https://www.orientenergy.com.pk" target="_blank">orientenergy.com.pk</a></td>
+</tr>
+
+<tr data-sector="pvt">
+  <td class="num">27</td>
+  <td><div class="org-name">Albario Engineering (Pvt.) Ltd.</div><span class="sector-badge pvt">Private</span></td>
+  <td class="loc"><strong>F-8 Markaz</strong><br>Islamabad</td>
+  <td class="mto-cell"><div class="mto-badge">5</div></td>
+  <td><a class="web-link" href="https://www.albario.com.pk" target="_blank">albario.com.pk</a></td>
+</tr>
+
+<tr data-sector="pvt">
+  <td class="num">28</td>
+  <td><div class="org-name">Smart Innovations (Pvt.) Ltd.</div><span class="sector-badge pvt">Private</span></td>
+  <td class="loc"><strong>PWD Road, I-8</strong><br>Islamabad</td>
+  <td class="mto-cell"><div class="mto-badge">5</div></td>
+  <td><a class="web-link" href="https://www.smartinnovations.com.pk" target="_blank">smartinnovations.com.pk</a></td>
+</tr>
+
+<tr data-sector="pvt">
+  <td class="num">29</td>
+  <td><div class="org-name">Power Revolution (Pvt.) Ltd.</div><span class="sector-badge pvt">Private</span></td>
+  <td class="loc"><strong>F-10 Markaz</strong><br>Islamabad</td>
+  <td class="mto-cell"><div class="mto-badge">5</div></td>
+  <td><a class="web-link" href="https://powerrevolution.com.pk" target="_blank">powerrevolution.com.pk</a></td>
+</tr>
+
+<tr data-sector="mnc">
+  <td class="num">30</td>
+  <td><div class="org-name">Siemens Pakistan Engineering Co.</div><span class="sector-badge mnc">MNC</span></td>
+  <td class="loc"><strong>Regional Office, Blue Area</strong><br>Islamabad</td>
+  <td class="mto-cell"><div class="mto-badge">15</div></td>
+  <td><a class="web-link" href="https://www.siemens.com/pk" target="_blank">siemens.com/pk</a></td>
+</tr>
+
+<tr data-sector="mnc">
+  <td class="num">31</td>
+  <td><div class="org-name">ABB Pakistan</div><span class="sector-badge mnc">MNC</span></td>
+  <td class="loc"><strong>F-8 Markaz</strong><br>Islamabad</td>
+  <td class="mto-cell"><div class="mto-badge">10</div></td>
+  <td><a class="web-link" href="https://new.abb.com/pk" target="_blank">new.abb.com/pk</a></td>
+</tr>
+
+<tr data-sector="mnc">
+  <td class="num">32</td>
+  <td><div class="org-name">Schneider Electric Pakistan</div><span class="sector-badge mnc">MNC</span></td>
+  <td class="loc"><strong>I-9 Industrial Area</strong><br>Islamabad</td>
+  <td class="mto-cell"><div class="mto-badge">10</div></td>
+  <td><a class="web-link" href="https://www.se.com/pk" target="_blank">se.com/pk</a></td>
+</tr>
+
+<!-- ENGINEERING CONSULTING & EPC -->
+<tr data-sector="gov">
+  <td class="num">33</td>
+  <td><div class="org-name">NESPAK (National Engineering Services Pakistan)</div><span class="sector-badge gov">Govt</span></td>
+  <td class="loc"><strong>Plot 38, Sector G-6/2</strong><br>Islamabad</td>
+  <td class="mto-cell"><div class="mto-badge">20+</div></td>
+  <td><a class="web-link" href="https://www.nespak.com.pk" target="_blank">nespak.com.pk</a></td>
+</tr>
+
+<tr data-sector="pvt">
+  <td class="num">34</td>
+  <td><div class="org-name">Descon Engineering Ltd.</div><span class="sector-badge pvt">Private</span></td>
+  <td class="loc"><strong>F-7/2 Regional Office</strong><br>Islamabad</td>
+  <td class="mto-cell"><div class="mto-badge">15</div></td>
+  <td><a class="web-link" href="https://www.descon.com" target="_blank">descon.com</a></td>
+</tr>
+
+<tr data-sector="pvt">
+  <td class="num">35</td>
+  <td><div class="org-name">Techno Associates (Pvt.) Ltd.</div><span class="sector-badge pvt">Private</span></td>
+  <td class="loc"><strong>F-6/4 Sector</strong><br>Islamabad</td>
+  <td class="mto-cell"><div class="mto-badge">8</div></td>
+  <td><a class="web-link" href="https://www.technoassociates.com.pk" target="_blank">technoassociates.com.pk</a></td>
+</tr>
+
+<tr data-sector="pvt">
+  <td class="num">36</td>
+  <td><div class="org-name">Reckon Consulting Engineers</div><span class="sector-badge pvt">Private</span></td>
+  <td class="loc"><strong>I-8 Markaz</strong><br>Islamabad</td>
+  <td class="mto-cell"><div class="mto-badge">5</div></td>
+  <td><a class="web-link" href="https://reckon.pk" target="_blank">reckon.pk</a></td>
+</tr>
+
+<tr data-sector="pvt">
+  <td class="num">37</td>
+  <td><div class="org-name">PEC (Pakistan Engineering Council)</div><span class="sector-badge gov">Govt</span></td>
+  <td class="loc"><strong>Ataturk Avenue, G-5/2</strong><br>Islamabad</td>
+  <td class="mto-cell"><div class="mto-badge">5</div></td>
+  <td><a class="web-link" href="https://www.pec.org.pk" target="_blank">pec.org.pk</a></td>
+</tr>
+
+<tr data-sector="pvt">
+  <td class="num">38</td>
+  <td><div class="org-name">National Logistics Corporation (NLC)</div><span class="sector-badge def">Defense</span></td>
+  <td class="loc"><strong>NLC HQ, Rawalpindi/Islamabad</strong></td>
+  <td class="mto-cell"><div class="mto-badge">10</div></td>
+  <td><a class="web-link" href="https://www.nlc.com.pk" target="_blank">nlc.com.pk</a></td>
+</tr>
+
+<!-- IT / SOFTWARE / TECH -->
+<tr data-sector="pvt">
+  <td class="num">39</td>
+  <td><div class="org-name">Systems Limited (Islamabad Office)</div><span class="sector-badge pvt">Private</span></td>
+  <td class="loc"><strong>Blue Area, Jinnah Ave</strong><br>Islamabad</td>
+  <td class="mto-cell"><div class="mto-badge">15</div></td>
+  <td><a class="web-link" href="https://www.systemsltd.com" target="_blank">systemsltd.com</a></td>
+</tr>
+
+<tr data-sector="pvt">
+  <td class="num">40</td>
+  <td><div class="org-name">NetSol Technologies</div><span class="sector-badge pvt">Private</span></td>
+  <td class="loc"><strong>F-7 Regional Office</strong><br>Islamabad</td>
+  <td class="mto-cell"><div class="mto-badge">10</div></td>
+  <td><a class="web-link" href="https://www.netsoltech.com" target="_blank">netsoltech.com</a></td>
+</tr>
+
+<tr data-sector="pvt">
+  <td class="num">41</td>
+  <td><div class="org-name">i2c Inc. (Pakistan Office)</div><span class="sector-badge pvt">Private</span></td>
+  <td class="loc"><strong>F-11 Markaz</strong><br>Islamabad</td>
+  <td class="mto-cell"><div class="mto-badge">8</div></td>
+  <td><a class="web-link" href="https://www.i2cinc.com" target="_blank">i2cinc.com</a></td>
+</tr>
+
+<tr data-sector="pvt">
+  <td class="num">42</td>
+  <td><div class="org-name">Arkhitech Pvt. Ltd.</div><span class="sector-badge pvt">Private</span></td>
+  <td class="loc"><strong>F-11, Islamabad</strong></td>
+  <td class="mto-cell"><div class="mto-badge">5</div></td>
+  <td><a class="web-link" href="https://www.arkhitech.com" target="_blank">arkhitech.com</a></td>
+</tr>
+
+<tr data-sector="pvt">
+  <td class="num">43</td>
+  <td><div class="org-name">10Pearls Pakistan</div><span class="sector-badge pvt">Private</span></td>
+  <td class="loc"><strong>F-8 Markaz</strong><br>Islamabad</td>
+  <td class="mto-cell"><div class="mto-badge">5</div></td>
+  <td><a class="web-link" href="https://www.10pearls.com" target="_blank">10pearls.com</a></td>
+</tr>
+
+<!-- ACADEMIA -->
+<tr data-sector="edu">
+  <td class="num">44</td>
+  <td><div class="org-name">NUST (National Univ. of Sciences &amp; Technology)</div><span class="sector-badge edu">Academia</span></td>
+  <td class="loc"><strong>NUST Campus, H-12</strong><br>Islamabad</td>
+  <td class="mto-cell"><div class="mto-badge">20+</div></td>
+  <td><a class="web-link" href="https://www.nust.edu.pk" target="_blank">nust.edu.pk</a></td>
+</tr>
+
+<tr data-sector="edu">
+  <td class="num">45</td>
+  <td><div class="org-name">COMSATS University Islamabad</div><span class="sector-badge edu">Academia</span></td>
+  <td class="loc"><strong>Park Road, Chak Shahzad</strong><br>Islamabad</td>
+  <td class="mto-cell"><div class="mto-badge">15</div></td>
+  <td><a class="web-link" href="https://www.comsats.edu.pk" target="_blank">comsats.edu.pk</a></td>
+</tr>
+
+<tr data-sector="edu">
+  <td class="num">46</td>
+  <td><div class="org-name">PIEAS (Pakistan Institute of Eng. &amp; Applied Sciences)</div><span class="sector-badge edu">Academia</span></td>
+  <td class="loc"><strong>PIEAS Campus, Nilore</strong><br>Islamabad</td>
+  <td class="mto-cell"><div class="mto-badge">10</div></td>
+  <td><a class="web-link" href="https://www.pieas.edu.pk" target="_blank">pieas.edu.pk</a></td>
+</tr>
+
+<tr data-sector="edu">
+  <td class="num">47</td>
+  <td><div class="org-name">Air University</div><span class="sector-badge edu">Academia</span></td>
+  <td class="loc"><strong>PAF Base Nur Khan, E-9</strong><br>Islamabad</td>
+  <td class="mto-cell"><div class="mto-badge">10</div></td>
+  <td><a class="web-link" href="https://www.au.edu.pk" target="_blank">au.edu.pk</a></td>
+</tr>
+
+<tr data-sector="edu">
+  <td class="num">48</td>
+  <td><div class="org-name">UET Taxila (Near Islamabad)</div><span class="sector-badge edu">Academia</span></td>
+  <td class="loc"><strong>University Road, Taxila</strong><br>Near Islamabad</td>
+  <td class="mto-cell"><div class="mto-badge">20</div></td>
+  <td><a class="web-link" href="https://www.uettaxila.edu.pk" target="_blank">uettaxila.edu.pk</a></td>
+</tr>
+
+<tr data-sector="edu">
+  <td class="num">49</td>
+  <td><div class="org-name">International Islamic University Islamabad (IIUI)</div><span class="sector-badge edu">Academia</span></td>
+  <td class="loc"><strong>Sector H-10</strong><br>Islamabad</td>
+  <td class="mto-cell"><div class="mto-badge">10</div></td>
+  <td><a class="web-link" href="https://www.iiu.edu.pk" target="_blank">iiu.edu.pk</a></td>
+</tr>
+
+<!-- CONSTRUCTION / MEP / BUILDING -->
+<tr data-sector="pvt">
+  <td class="num">50</td>
+  <td><div class="org-name">FWO (Frontier Works Organization)</div><span class="sector-badge def">Defense</span></td>
+  <td class="loc"><strong>FWO HQ, Rawalpindi</strong><br>Near Islamabad</td>
+  <td class="mto-cell"><div class="mto-badge">20+</div></td>
+  <td><a class="web-link" href="https://www.fwo.com.pk" target="_blank">fwo.com.pk</a></td>
+</tr>
+
+<tr data-sector="pvt">
+  <td class="num">51</td>
+  <td><div class="org-name">Bahria Town (Pvt.) Ltd.</div><span class="sector-badge pvt">Private</span></td>
+  <td class="loc"><strong>Bahria Town, Phase 7</strong><br>Rawalpindi/Islamabad</td>
+  <td class="mto-cell"><div class="mto-badge">10</div></td>
+  <td><a class="web-link" href="https://www.bahriatown.com" target="_blank">bahriatown.com</a></td>
+</tr>
+
+<tr data-sector="pvt">
+  <td class="num">52</td>
+  <td><div class="org-name">DHA (Defence Housing Authority) Islamabad</div><span class="sector-badge def">Defense</span></td>
+  <td class="loc"><strong>DHA Phase I, Islamabad</strong></td>
+  <td class="mto-cell"><div class="mto-badge">8</div></td>
+  <td><a class="web-link" href="https://www.dhai.com.pk" target="_blank">dhai.com.pk</a></td>
+</tr>
+
+<tr data-sector="pvt">
+  <td class="num">53</td>
+  <td><div class="org-name">Amcon Group of Companies</div><span class="sector-badge pvt">Private</span></td>
+  <td class="loc"><strong>I-8/3 Sector</strong><br>Islamabad</td>
+  <td class="mto-cell"><div class="mto-badge">5</div></td>
+  <td><a class="web-link" href="https://amcongroupofcompanies.com" target="_blank">amcongroupofcompanies.com</a></td>
+</tr>
+
+<!-- SOLAR / RENEWABLE -->
+<tr data-sector="pvt">
+  <td class="num">54</td>
+  <td><div class="org-name">A Plus Solar Energy Solutions</div><span class="sector-badge pvt">Private</span></td>
+  <td class="loc"><strong>F-11 Markaz</strong><br>Islamabad</td>
+  <td class="mto-cell"><div class="mto-badge">5</div></td>
+  <td><a class="web-link" href="https://aplussolarpk.com" target="_blank">aplussolarpk.com</a></td>
+</tr>
+
+<tr data-sector="pvt">
+  <td class="num">55</td>
+  <td><div class="org-name">Maxim Pakistan (Electronics &amp; Automation)</div><span class="sector-badge pvt">Private</span></td>
+  <td class="loc"><strong>I-9 Industrial Area</strong><br>Islamabad</td>
+  <td class="mto-cell"><div class="mto-badge">5</div></td>
+  <td><a class="web-link" href="https://www.maximpakistan.com" target="_blank">maximpakistan.com</a></td>
+</tr>
+
+<tr data-sector="pvt">
+  <td class="num">56</td>
+  <td><div class="org-name">Teknomation (Automation Solutions)</div><span class="sector-badge pvt">Private</span></td>
+  <td class="loc"><strong>Blue Area, Islamabad</strong></td>
+  <td class="mto-cell"><div class="mto-badge">4</div></td>
+  <td><a class="web-link" href="https://www.teknomation.pk" target="_blank">teknomation.pk</a></td>
+</tr>
+
+<!-- GOVT / REGULATORY / OTHER -->
+<tr data-sector="gov">
+  <td class="num">57</td>
+  <td><div class="org-name">Ministry of Energy (Power Division)</div><span class="sector-badge gov">Govt</span></td>
+  <td class="loc"><strong>Block-A, Pak Secretariat</strong><br>Islamabad</td>
+  <td class="mto-cell"><div class="mto-badge">5</div></td>
+  <td><a class="web-link" href="https://www.moepd.gov.pk" target="_blank">moepd.gov.pk</a></td>
+</tr>
+
+<tr data-sector="gov">
+  <td class="num">58</td>
+  <td><div class="org-name">OGRA (Oil &amp; Gas Regulatory Authority)</div><span class="sector-badge gov">Govt</span></td>
+  <td class="loc"><strong>Ogra HQ, G-5/2</strong><br>Islamabad</td>
+  <td class="mto-cell"><div class="mto-badge">5</div></td>
+  <td><a class="web-link" href="https://www.ogra.org.pk" target="_blank">ogra.org.pk</a></td>
+</tr>
+
+<tr data-sector="gov">
+  <td class="num">59</td>
+  <td><div class="org-name">SNGPL (Sui Northern Gas Pipelines Ltd.)</div><span class="sector-badge gov">Govt</span></td>
+  <td class="loc"><strong>G-9/1, Islamabad Region</strong></td>
+  <td class="mto-cell"><div class="mto-badge">15</div></td>
+  <td><a class="web-link" href="https://www.sngpl.com.pk" target="_blank">sngpl.com.pk</a></td>
+</tr>
+
+<tr data-sector="gov">
+  <td class="num">60</td>
+  <td><div class="org-name">CDA (Capital Development Authority)</div><span class="sector-badge gov">Govt</span></td>
+  <td class="loc"><strong>CDA HQ, G-7/4</strong><br>Islamabad</td>
+  <td class="mto-cell"><div class="mto-badge">15</div></td>
+  <td><a class="web-link" href="https://www.cda.gov.pk" target="_blank">cda.gov.pk</a></td>
+</tr>
+
+<!-- MORE INDUSTRY / MANUFACTURING -->
+<tr data-sector="pvt">
+  <td class="num">61</td>
+  <td><div class="org-name">Crest Creative Electronics &amp; Automation</div><span class="sector-badge pvt">Private</span></td>
+  <td class="loc"><strong>I-9/1 Industrial Area</strong><br>Islamabad</td>
+  <td class="mto-cell"><div class="mto-badge">4</div></td>
+  <td><a class="web-link" href="https://www.crestelec.pk" target="_blank">crestelec.pk</a></td>
+</tr>
+
+<tr data-sector="pvt">
+  <td class="num">62</td>
+  <td><div class="org-name">East West Infiniti (Electronics)</div><span class="sector-badge pvt">Private</span></td>
+  <td class="loc"><strong>Blue Area</strong><br>Islamabad</td>
+  <td class="mto-cell"><div class="mto-badge">4</div></td>
+  <td><a class="web-link" href="https://www.eastwestinfiniti.com" target="_blank">eastwestinfiniti.com</a></td>
+</tr>
+
+<tr data-sector="pvt">
+  <td class="num">63</td>
+  <td><div class="org-name">Aksons Business Technologies</div><span class="sector-badge pvt">Private</span></td>
+  <td class="loc"><strong>G-9 Markaz</strong><br>Islamabad</td>
+  <td class="mto-cell"><div class="mto-badge">4</div></td>
+  <td><a class="web-link" href="https://www.aksons.com.pk" target="_blank">aksons.com.pk</a></td>
+</tr>
+
+<tr data-sector="pvt">
+  <td class="num">64</td>
+  <td><div class="org-name">Kohistan Builders &amp; Developers</div><span class="sector-badge pvt">Private</span></td>
+  <td class="loc"><strong>F-11/1 Sector</strong><br>Islamabad</td>
+  <td class="mto-cell"><div class="mto-badge">5</div></td>
+  <td><a class="web-link" href="https://www.kohistanbuilders.com" target="_blank">kohistanbuilders.com</a></td>
+</tr>
+
+<tr data-sector="pvt">
+  <td class="num">65</td>
+  <td><div class="org-name">Voltaic Power (Pvt.) Ltd.</div><span class="sector-badge pvt">Private</span></td>
+  <td class="loc"><strong>I-8 Industrial Sector</strong><br>Islamabad</td>
+  <td class="mto-cell"><div class="mto-badge">4</div></td>
+  <td><a class="web-link" href="https://voltaicpower.com.pk" target="_blank">voltaicpower.com.pk</a></td>
+</tr>
+
+<tr data-sector="pvt">
+  <td class="num">66</td>
+  <td><div class="org-name">Dreambig Semiconductor (Pakistan)</div><span class="sector-badge pvt">Private</span></td>
+  <td class="loc"><strong>Islamabad Technology Park</strong><br>H-9</td>
+  <td class="mto-cell"><div class="mto-badge">5</div></td>
+  <td><a class="web-link" href="https://www.dreambigtech.com" target="_blank">dreambigtech.com</a></td>
+</tr>
+
+<tr data-sector="mnc">
+  <td class="num">67</td>
+  <td><div class="org-name">IBM Pakistan (Islamabad Office)</div><span class="sector-badge mnc">MNC</span></td>
+  <td class="loc"><strong>Blue Area, F-6</strong><br>Islamabad</td>
+  <td class="mto-cell"><div class="mto-badge">5</div></td>
+  <td><a class="web-link" href="https://www.ibm.com/pk-en" target="_blank">ibm.com/pk-en</a></td>
+</tr>
+
+<tr data-sector="pvt">
+  <td class="num">68</td>
+  <td><div class="org-name">Pakistan Facilities Management (Pvt.) Ltd.</div><span class="sector-badge pvt">Private</span></td>
+  <td class="loc"><strong>G-10/4 Sector</strong><br>Islamabad</td>
+  <td class="mto-cell"><div class="mto-badge">5</div></td>
+  <td><a class="web-link" href="https://pfmltd.pk" target="_blank">pfmltd.pk</a></td>
+</tr>
+
+<tr data-sector="gov">
+  <td class="num">69</td>
+  <td><div class="org-name">PSDP Projects (Planning Commission of Pakistan)</div><span class="sector-badge gov">Govt</span></td>
+  <td class="loc"><strong>P-Block, Pak Secretariat</strong><br>Islamabad</td>
+  <td class="mto-cell"><div class="mto-badge">8</div></td>
+  <td><a class="web-link" href="https://www.pc.gov.pk" target="_blank">pc.gov.pk</a></td>
+</tr>
+
+<tr data-sector="pvt">
+  <td class="num">70</td>
+  <td><div class="org-name">Tecmens Switchgear Services</div><span class="sector-badge pvt">Private</span></td>
+  <td class="loc"><strong>I-9 Industrial Area</strong><br>Islamabad</td>
+  <td class="mto-cell"><div class="mto-badge">4</div></td>
+  <td><a class="web-link" href="https://www.tecmens.pk" target="_blank">tecmens.pk</a></td>
+</tr>
+
+</tbody>
+</table>
+</div>
+
+<footer>Data compiled for Electrical Engineering professionals · Islamabad Capital Territory · June 2026 · MTO = Management Trainee Officer seats (approximate)</footer>
+
+<script>
+let currentSector = 'all';
+
+function filterTable() {
+  const q = document.getElementById('searchInput').value.toLowerCase();
+  const rows = document.querySelectorAll('#mainTable tbody tr');
+  let visible = 0;
+  rows.forEach(row => {
+    const text = row.textContent.toLowerCase();
+    const sectorMatch = currentSector === 'all' || row.dataset.sector === currentSector;
+    const textMatch = text.includes(q);
+    if (sectorMatch && textMatch) {
+      row.classList.remove('hidden');
+      visible++;
+    } else {
+      row.classList.add('hidden');
+    }
+  });
+  document.getElementById('visCount').textContent = visible;
+}
+
+function filterSector(sector, btn) {
+  currentSector = sector;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  filterTable();
+}
+</script>
+</body>
+</html>
